@@ -15,6 +15,7 @@ const Audio = preload("res://scripts/ui/audio.gd")
 const Online = preload("res://scripts/net/talo_client.gd")
 const LeaderboardPopup = preload("res://scripts/ui/leaderboard_popup.gd")
 const StatsPopup = preload("res://scripts/ui/stats_popup.gd")
+const WheelPopup = preload("res://scripts/ui/wheel_popup.gd")
 const TABS: Array = [
 	["tab_friends", preload("res://scripts/ui/tabs/friends_tab.gd")],
 	["tab_upgrades", preload("res://scripts/ui/tabs/upgrades_tab.gd")],
@@ -39,6 +40,10 @@ var audio: Node
 var online: Node                 # онлайн-топ (Talo)
 var leaderboard: RefCounted
 var stats: RefCounted
+var wheel: RefCounted
+var wheel_btn: TextureButton
+var wheel_badge: Label
+var _wheel_pulse: Tween
 var top_btn: TextureButton
 var margin: MarginContainer
 var top_panel: PanelContainer
@@ -186,6 +191,25 @@ func _build_ui() -> void:
 	top_btn.modulate = Color(1, 1, 1, 0.9)
 	top_btn.pressed.connect(_on_top_pressed)
 	add_child(top_btn)
+	# Колесо удачи: кнопка в правом нижнем углу сцены, с часами/счётчиком прокрутов
+	wheel = WheelPopup.new(popups, stage, toast)
+	wheel_btn = TextureButton.new()
+	wheel_btn.texture_normal = K.tex("wheel")
+	wheel_btn.ignore_texture_size = true
+	wheel_btn.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	wheel_btn.size = Vector2(78, 78)
+	wheel_btn.pivot_offset = wheel_btn.size * 0.5
+	wheel_btn.focus_mode = Control.FOCUS_NONE
+	wheel_btn.pressed.connect(_on_wheel_pressed)
+	add_child(wheel_btn)
+	# Подпись слева от колеса: «x2» или «41:20»
+	wheel_badge = K.outlined("", 22)
+	wheel_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	wheel_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wheel_badge.size = Vector2(110, 30)
+	wheel_badge.position = Vector2(-114, 24)
+	wheel_btn.add_child(wheel_badge)
+	Game.wheel_opened.connect(_on_wheel_opened)
 	move_child(popups, -1)
 	update_tab_titles()
 
@@ -264,6 +288,8 @@ func _layout() -> void:
 	var tr: Rect2 = top_panel.get_global_rect()
 	gear_btn.position = Vector2(tr.end.x - gear_btn.size.x - 8.0, tr.position.y + 8.0)
 	top_btn.position = Vector2(tr.position.x + 8.0, tr.position.y + 8.0)
+	var stg: Rect2 = stage.get_global_rect()
+	wheel_btn.position = Vector2(stg.end.x - wheel_btn.size.x - 4.0, stg.position.y + 2.0)
 	toast_label.size = Vector2(size.x - 60, 80)
 	# Тост — посередине сцены, ниже облачка с мыслями Капи
 	var sr: Rect2 = stage.get_global_rect()
@@ -346,6 +372,7 @@ func _refresh() -> void:
 	if Game.mandarins > 0:
 		mandarin_label.text = Game.txt("mandarins") % [Game.mandarins, Game.mandarin_pct()]
 	_refresh_buddy()
+	_refresh_wheel()
 	_refresh_chapter_bar()
 	if Game.ach_claimable_count() != last_claimable:
 		update_tab_titles()
@@ -362,6 +389,37 @@ func _refresh_buddy() -> void:
 			buddy_icon.texture = stage.friend_tex[D.HELPERS[b]["icon"]]
 	if b >= 0:
 		buddy_label.text = Game.txt("best_buddy") % [str(D.HELPERS[b][Game.lang]), Game.buddy_share(b)]
+
+
+## Кнопка колеса: видна со второй главы; есть прокрут — число и покачивание, нет — часы.
+func _refresh_wheel() -> void:
+	var on: bool = Game.wheel_unlocked()
+	wheel_btn.visible = on
+	if not on:
+		return
+	var ready: bool = Game.wheel_charges > 0
+	var t: String = ("x%d" % Game.wheel_charges) if ready else WheelPopup.clock(Game.wheel_seconds_left())
+	if wheel_badge.text != t:
+		wheel_badge.text = t
+	if ready and (_wheel_pulse == null or not _wheel_pulse.is_valid()):
+		_wheel_pulse = create_tween().set_loops()
+		_wheel_pulse.tween_property(wheel_btn, "rotation", 0.25, 0.5).set_trans(Tween.TRANS_SINE)
+		_wheel_pulse.tween_property(wheel_btn, "rotation", -0.25, 1.0).set_trans(Tween.TRANS_SINE)
+		_wheel_pulse.tween_property(wheel_btn, "rotation", 0.0, 0.5).set_trans(Tween.TRANS_SINE)
+		_wheel_pulse.tween_interval(1.5)
+	elif not ready and _wheel_pulse and _wheel_pulse.is_valid():
+		_wheel_pulse.kill()
+		wheel_btn.rotation = 0.0
+	wheel_btn.modulate.a = 1.0 if ready else 0.8
+
+
+func _on_wheel_pressed() -> void:
+	if not popups.is_open():
+		wheel.show_wheel()
+
+
+func _on_wheel_opened() -> void:
+	toast(Game.txt("wheel_new"))
 
 
 ## Полоска до следующей главы: в логарифмах, т.к. пороги растут в десятки раз.
@@ -430,6 +488,8 @@ func _input(event: InputEvent) -> void:
 	if not hit or not stage.capy_rect().has_point(pos):
 		return
 	if stage.golden_rect().has_point(pos):
+		return
+	if wheel_btn.visible and wheel_btn.get_global_rect().has_point(pos):
 		return
 	if _tap_allowed():
 		_do_tap(pos)

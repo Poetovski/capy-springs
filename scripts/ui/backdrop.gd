@@ -78,6 +78,23 @@ const PLACES: Array = [
 		"props": [["rocks", 0.12, 0.18, false], ["rocks", 0.88, 0.18, true]], "weather": "fireflies"},
 	{"sky": ["#f3a27c", "#fde3c4"], "mtn": "#b98a8a", "snow": false, "hill": "#d8c69a", "orb": "sun_low", "stars": false, "clouds": 2,
 		"props": [["lantern", 0.18, 0.4, false], ["rocks", 0.08, 0.16, false], ["tree_mandarin", 0.94, 0.52, true]], "weather": "fireflies"},
+	# --- Книга 5: Под источником (запасной вид пещер) ---
+	{"sky": ["#2a1f2e", "#6b4a3a"], "mtn": "#3d2f33", "snow": false, "hill": "#5a4436", "orb": "", "stars": false, "clouds": 0,
+		"props": [["rocks", 0.12, 0.18, false], ["lantern", 0.2, 0.34, false], ["rocks", 0.88, 0.18, true]], "weather": "fireflies"},
+	{"sky": ["#2a2350", "#6f5aa8"], "mtn": "#3b3170", "snow": false, "hill": "#4b3f86", "orb": "", "stars": true, "clouds": 0,
+		"props": [["rocks", 0.1, 0.16, false], ["rocks", 0.88, 0.16, true]], "weather": "sparkles"},
+	{"sky": ["#1d3a3a", "#3f7a6c"], "mtn": "#2a4d48", "snow": false, "hill": "#386b5c", "orb": "", "stars": true, "clouds": 0,
+		"props": [["rocks", 0.1, 0.16, false], ["flowers", 0.22, 0.14, false], ["rocks", 0.88, 0.16, true]], "weather": "fireflies_many"},
+	{"sky": ["#14263f", "#2f5a7a"], "mtn": "#1f3a52", "snow": false, "hill": "#2b4e66", "orb": "", "stars": false, "clouds": 0,
+		"props": [["lantern", 0.18, 0.34, false], ["rocks", 0.86, 0.16, true]], "weather": "sparkles"},
+	{"sky": ["#0f1f2a", "#21474d"], "mtn": "#16303a", "snow": false, "hill": "#1f4048", "orb": "", "stars": true, "clouds": 0,
+		"props": [["rocks", 0.12, 0.18, false], ["rocks", 0.88, 0.18, true]], "weather": "fireflies_many"},
+	{"sky": ["#3a2a1a", "#8a6a3a"], "mtn": "#4d3a24", "snow": false, "hill": "#6b5230", "orb": "", "stars": false, "clouds": 0,
+		"props": [["lantern", 0.18, 0.34, false], ["lantern", 0.82, 0.34, true]], "weather": "fireflies"},
+	{"sky": ["#5a3a14", "#e0a54a"], "mtn": "#7a5220", "snow": false, "hill": "#a07434", "orb": "sun_low", "stars": false, "clouds": 0,
+		"props": [["rocks", 0.12, 0.18, false], ["rocks", 0.88, 0.18, true]], "weather": "sparkles"},
+	{"sky": ["#4a1f14", "#f08a4a"], "mtn": "#6a2f20", "snow": false, "hill": "#8a4a2a", "orb": "", "stars": false, "clouds": 0,
+		"props": [["lantern", 0.18, 0.4, false], ["rocks", 0.08, 0.16, false], ["rocks", 0.9, 0.16, true]], "weather": "fireflies_many"},
 ]
 
 ## Деревья выше, чем в таблице: нижнюю часть всё равно закрывает бассейн.

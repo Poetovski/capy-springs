@@ -5,6 +5,7 @@ signal chapter_unlocked(index: int)
 signal friend_joined(index: int)
 signal offline_earned(amount: float)
 signal achievement_ready(id: String)
+signal wheel_opened
 
 const D = preload("res://scripts/data.gd")
 const SAVE_PATH: String = "user://capy_save.json"
@@ -43,6 +44,19 @@ var sfx_vol: float = 0.8
 var frenzy_time: float = 0.0
 var tap_frenzy_time: float = 0.0
 var pending_offline: float = 0.0
+
+## Колесо удачи: накопленные прокруты, когда придёт следующий (unix-время),
+## сколько раз крутили и сколько ещё длится «Двойной дзен» (секунды игры).
+var wheel_charges: int = 0
+var wheel_next: float = 0.0
+var spins: int = 0
+var boost_time: float = 0.0
+## Выпавший, но ещё не выданный сектор (пока колесо крутится на экране). -1 — нет.
+var wheel_pending: int = -1
+var wheel_seen: bool = false
+var _wheel_timer: float = 0.0
+## Больше трёх часов «Двойного дзена» не копится.
+const BOOST_CAP: float = 3.0 * 3600.0
 
 var upgrade_list: Array = []
 var helper_mult: Array = []
@@ -94,6 +108,12 @@ func _process(delta: float) -> void:
 		frenzy_time = maxf(0.0, frenzy_time - delta)
 	if tap_frenzy_time > 0.0:
 		tap_frenzy_time = maxf(0.0, tap_frenzy_time - delta)
+	if boost_time > 0.0:
+		boost_time = maxf(0.0, boost_time - delta)
+	_wheel_timer += delta
+	if _wheel_timer >= 1.0:
+		_wheel_timer = 0.0
+		wheel_tick()
 	var z: float = zps()
 	if z > 0.0:
 		earn(z * delta)
@@ -112,6 +132,7 @@ func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_APPLICATION_PAUSED:
 			# Android/iOS: приложение ушло в фон, _process дальше не идёт.
+			wheel_apply()
 			save_game()
 			_paused = true
 		NOTIFICATION_APPLICATION_RESUMED:
@@ -125,6 +146,7 @@ func _notification(what: int) -> void:
 					pending_offline += gain
 					offline_earned.emit(pending_offline)
 		NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_EXIT_TREE:
+			wheel_apply()
 			save_game()
 
 
@@ -250,12 +272,17 @@ func frenzy_mult() -> float:
 	return 7.0 if frenzy_time > 0.0 else 1.0
 
 
+## «Двойной дзен» с колеса удачи: x2 ко всему (и к друзьям, и к нажатиям).
+func boost_mult() -> float:
+	return 2.0 if boost_time > 0.0 else 1.0
+
+
 func zps() -> float:
-	return base_zps * prestige_mult() * frenzy_mult()
+	return base_zps * prestige_mult() * frenzy_mult() * boost_mult()
 
 
 func tap_value() -> float:
-	var v: float = tap_mult * prestige_mult() + zps() * tap_zps
+	var v: float = tap_mult * prestige_mult() * boost_mult() + zps() * tap_zps
 	if tap_frenzy_time > 0.0:
 		v *= 77.0
 	return v
@@ -410,6 +437,115 @@ func golden_reward() -> String:
 	return txt("g_tap")
 
 
+# ---------- колесо удачи ----------
+
+func wheel_unlocked() -> bool:
+	return chapter >= D.WHEEL_CHAPTER
+
+
+## Раз в секунду: начислить прокруты за прошедшие часы (по часам устройства).
+## Часы переведены назад — ожидание просто начинается заново; вперёд — максимум WHEEL_MAX.
+func wheel_tick() -> void:
+	if not wheel_unlocked():
+		return
+	if not wheel_seen:
+		wheel_seen = true
+		wheel_charges = maxi(wheel_charges, 1)
+		wheel_opened.emit()
+	if wheel_charges >= D.WHEEL_MAX:
+		wheel_charges = D.WHEEL_MAX
+		wheel_next = 0.0
+		return
+	var now: float = _now()
+	if wheel_next <= 0.0 or wheel_next - now > D.WHEEL_PERIOD * 1.5:
+		wheel_next = now + D.WHEEL_PERIOD
+	while wheel_charges < D.WHEEL_MAX and now >= wheel_next:
+		wheel_charges += 1
+		wheel_next += D.WHEEL_PERIOD
+	if wheel_charges >= D.WHEEL_MAX:
+		wheel_next = 0.0
+
+
+## Сколько секунд до следующего прокрута (0 — копилка полна или колесо закрыто).
+func wheel_seconds_left() -> int:
+	if wheel_charges >= D.WHEEL_MAX or wheel_next <= 0.0:
+		return 0
+	return maxi(0, int(ceil(wheel_next - _now())))
+
+
+## Потратить прокрут и выбрать сектор. Награда выдаётся в wheel_apply(),
+## когда колесо на экране остановится. -1 — крутить нечем.
+func wheel_roll() -> int:
+	if not wheel_unlocked() or wheel_charges <= 0 or wheel_pending >= 0:
+		return -1
+	wheel_charges -= 1
+	spins += 1
+	var total: int = 0
+	for s in D.WHEEL:
+		total += int(s["w"])
+	var r: int = randi() % total
+	var idx: int = 0
+	for k in D.WHEEL.size():
+		r -= int(D.WHEEL[k]["w"])
+		if r < 0:
+			idx = k
+			break
+	wheel_pending = idx
+	wheel_tick()
+	return idx
+
+
+## Доход за sec секунд без временных бонусов (для мешочков дзена с колеса).
+func wheel_income(sec: float) -> float:
+	var passive: float = base_zps * prestige_mult() * sec
+	var taps_part: float = tap_mult * prestige_mult() * sec * 0.5
+	return maxf(passive, taps_part) + 50.0
+
+
+## Выдать выпавшую награду. Возвращает текст для игрока ("" — нечего выдавать).
+func wheel_apply() -> String:
+	if wheel_pending < 0:
+		return ""
+	var id: String = str(D.WHEEL[wheel_pending]["id"])
+	wheel_pending = -1
+	var t: String = ""
+	match id:
+		"zen":
+			var g: float = wheel_income(600.0)
+			earn(g)
+			t = txt("w_zen") % D.fmt(g)
+		"zen_big":
+			var g2: float = wheel_income(1800.0)
+			earn(g2)
+			t = txt("w_zen_big") % D.fmt(g2)
+		"frenzy":
+			frenzy_time = maxf(frenzy_time, 60.0)
+			t = txt("w_frenzy")
+		"tap":
+			tap_frenzy_time = maxf(tap_frenzy_time, 20.0)
+			t = txt("w_tap")
+		"boost15", "boost60":
+			var mins: int = 15 if id == "boost15" else 60
+			boost_time = minf(boost_time + mins * 60.0, BOOST_CAP)
+			t = txt("w_boost") % mins
+		"mandarins":
+			if nap_unlocked():
+				var m: int = maxi(1, int(round(float(mandarins) * 0.02)))
+				mandarins += m
+				t = txt("w_mandarins") % m
+			else:
+				var g3: float = wheel_income(1800.0)
+				earn(g3)
+				t = txt("w_zen_big") % D.fmt(g3)
+		"jackpot":
+			var g4: float = wheel_income(7200.0)
+			earn(g4)
+			frenzy_time = maxf(frenzy_time, 60.0)
+			t = txt("w_jackpot") % D.fmt(g4)
+	save_game()
+	return t
+
+
 # ---------- Великий Сон (престиж) ----------
 
 func nap_unlocked() -> bool:
@@ -452,6 +588,7 @@ func save_game() -> void:
 		"time": _now(), "seen": last_seen_time,
 		"golden": golden_caught, "ups": upgrades_bought, "ach": ach_claimed.keys(),
 		"music": music_vol, "sfx": sfx_vol, "fe": friend_earned,
+		"wc": wheel_charges, "wn": wheel_next, "sp": spins, "bt": boost_time, "ws": wheel_seen,
 	}
 	var text: String = JSON.stringify(data, "", false, true)
 	var f: FileAccess = FileAccess.open(SAVE_TMP, FileAccess.WRITE)
@@ -547,6 +684,12 @@ func load_game() -> void:
 	var fe: Array = _arr(d.get("fe"))
 	for i in mini(fe.size(), friend_earned.size()):
 		friend_earned[i] = maxf(0.0, _num(fe[i]))
+	wheel_charges = clampi(int(_num(d.get("wc"))), 0, D.WHEEL_MAX)
+	wheel_next = maxf(0.0, _num(d.get("wn")))
+	spins = int(maxf(0.0, _num(d.get("sp"))))
+	boost_time = clampf(_num(d.get("bt")), 0.0, BOOST_CAP)
+	wheel_seen = d.get("ws", false) == true
+	wheel_pending = -1
 	music_vol = clampf(_num(d.get("music"), music_vol), 0.0, 1.0)
 	sfx_vol = clampf(_num(d.get("sfx"), sfx_vol), 0.0, 1.0)
 	# Глава выводится из all_total: сохранённый индекс может не совпасть,
@@ -572,6 +715,12 @@ func wipe() -> void:
 	ach_claimed = {}
 	_ach_ready_seen = {}
 	pending_offline = 0.0
+	wheel_charges = 0
+	wheel_next = 0.0
+	spins = 0
+	boost_time = 0.0
+	wheel_seen = false
+	wheel_pending = -1
 	recalc()
 	save_game()
 
@@ -600,6 +749,8 @@ func ach_value(a: Dictionary) -> float:
 			return float(naps)
 		"ups":
 			return float(upgrades_bought)
+		"spins":
+			return float(spins)
 	return 0.0
 
 

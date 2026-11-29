@@ -134,6 +134,39 @@ const CHAPTERS: Array = [
 		"place_ru": "Маяк у источника", "place_en": "The Lighthouse by the Spring",
 		"text_ru": "Вулкан снова горит ровно и спокойно. Островитяне обещают приходить к нему каждую неделю с чаем и новостями. Квокка улыбается по-настоящему.\n\nДомой друзей везёт китёнок: плот привязан к его хвосту. Дома из плота строят маяк у самого источника.\n\nТеперь каждую ночь маяк мигает в сторону острова, а Вулкан мигает в ответ. Это значит: «Я здесь. Ты не один».\n\nВода в источнике снова горячая. Капи закрывает глаза.\n\nКонец четвёртой книги. А под самым дном источника кто-то тихо постучал... Но это будет потом.",
 		"text_en": "The Volcano burns calm and steady again. The islanders promise to visit every week with tea and news. Quokka's smile is real now.\n\nA baby whale tows the friends home, the raft tied to his tail. Back home, they turn the raft into a lighthouse right by the spring.\n\nNow every night the lighthouse blinks toward the island, and the Volcano blinks back. It means: \"I'm here. You're not alone.\"\n\nThe water in the spring is hot again. Capy closes both eyes.\n\nEnd of book four. And deep under the spring, someone knocked softly... But that comes later."},
+	# --- Книга пятая «Под источником» ---
+	{"at": 4.8e42, "tint": Color(1.0, 0.9, 0.78),
+		"place_ru": "Стук из глубины", "place_en": "A Knock from Below",
+		"text_ru": "Ночью Капи просыпается от звука. Тук. Тук-тук. Тук. Стучат снизу, из-под самого дна источника.\n\nНа дне появляется трещинка, из неё со свистом бьёт пар, а следом вылезает крот в маленьких очках. «Простите, — щурится он. — Там внизу кто-то стучит уже много ночей. Мы, кроты, совсем не можем спать. Наверху никто не знает, кто это?»\n\nНаверху никто не знает. Капи снимает с маяка фонарь. «Значит, пойдём узнаем».",
+		"text_en": "Capy wakes in the night to a sound. Knock. Knock-knock. Knock. It's coming from below, from under the very bottom of the spring.\n\nA little crack opens on the bottom, steam whistles out of it, and then a mole in tiny glasses climbs through. \"Excuse me,\" he squints. \"Someone down there has been knocking for nights and nights. We moles can't sleep at all. Does anyone up here know who it is?\"\n\nNobody up here knows. Capy takes the lantern off the lighthouse. \"Then let's go and find out.\""},
+	{"at": 1.05e44, "tint": Color(0.86, 0.86, 1.0),
+		"place_ru": "Хрустальные пещеры", "place_en": "The Crystal Caves",
+		"text_ru": "Под источником начинаются пещеры, и из стен растут кристаллы: фиолетовые, голубые, прозрачные как лёд. Когда снизу доносится стук, кристаллы звенят, и вся пещера тихонько поёт.\n\nПод потолком вниз головой висит летучая мышка. «Я сплю днём, а этот стук меня будит, — зевает она. — Но знаете что? Он не сердитый. Послушайте. Он как будто спрашивает: „Тут кто-нибудь есть?“»\n\nТук... тук-тук... Капи прислушивается. И правда спрашивает.",
+		"text_en": "Under the spring the caves begin, and crystals grow out of the walls: violet, blue, clear as ice. When the knocking comes from below, the crystals ring, and the whole cave softly sings.\n\nA bat hangs upside down from the ceiling. \"I sleep in the daytime, and that knocking keeps waking me,\" she yawns. \"But you know what? It isn't angry. Listen. It's like someone asking: 'Is anybody there?'\"\n\nKnock... knock-knock... Capy listens. It really is asking."},
+	{"at": 2.2e45, "tint": Color(0.9, 1.0, 0.95),
+		"place_ru": "Грибной лес", "place_en": "The Mushroom Forest",
+		"text_ru": "Дальше растёт целый лес светящихся грибов, выше любого дерева наверху. В воздухе плавают споры, и от них очень хочется спать.\n\nПод грибом сидит ёжик с корзинкой на спине. Три дня назад он пошёл за грибами и заблудился. «Здесь все дорожки одинаковые, — вздыхает он. — Я хожу кругами».\n\n«Тогда давайте вздремнём, — предлагает Капи. — Во сне я всегда знаю, где тёплая вода». Все засыпают кучкой. И всем снится одно и то же: тропинка вниз, к тёплому свету.",
+		"text_en": "Further on grows a whole forest of glowing mushrooms, taller than any tree up above. Spores float in the air, and they make everyone very sleepy.\n\nUnder a mushroom sits a hedgehog with a basket on his back. He went mushroom picking three days ago and got lost. \"All the paths here look the same,\" he sighs. \"I keep walking in circles.\"\n\n\"Then let's take a nap,\" Capy suggests. \"In my dreams I always know where the warm water is.\" Everyone falls asleep in a heap. And everyone dreams the same dream: a path leading down, toward a warm light."},
+	{"at": 4.0e46, "tint": Color(0.8, 0.92, 1.0),
+		"place_ru": "Подземная река", "place_en": "The Underground River",
+		"text_ru": "Тропинка из сна приводит к реке, которая течёт прямо под землёй. У причала с фонариком ждёт утконос с лодкой.\n\n«У меня нос как у утки, хвост как у бобра и лапы как у выдры, — говорит он, пока все рассаживаются. — Наверху все спрашивали, кто я такой. А здесь никто не спрашивает. Поэтому я здесь».\n\n«Ты наш перевозчик, — говорит Капи. — И, кажется, наш друг. По-моему, этого достаточно». Утконос так смущается, что чуть не роняет весло.",
+		"text_en": "The path from the dream leads to a river flowing right under the ground. At a little dock with a lantern, a platypus waits with a boat.\n\n\"I've got a duck's nose, a beaver's tail and an otter's feet,\" he says while everyone climbs in. \"Up above, everyone kept asking what I am. Down here, nobody asks. That's why I'm here.\"\n\n\"You're our ferryman,\" says Capy. \"And I think you're our friend. That seems like enough.\" The platypus gets so flustered he nearly drops the oar."},
+	{"at": 6.8e47, "tint": Color(0.8, 0.95, 0.95),
+		"place_ru": "Грот светлячков", "place_en": "The Glowworm Grotto",
+		"text_ru": "Река заплывает в грот, и над головой загораются тысячи огоньков. Это светлячки на потолке, но кажется, будто наверху ночное небо.\n\nНа камне, свернувшись в тугой шарик, лежит панголин. «Я всегда так прячусь, когда страшно, — доносится изнутри. — А страшно мне всегда».\n\nКапи садится рядом и молчит. Друзья тоже садятся. Долго-долго все смотрят на подземные звёзды. Шарик понемногу разворачивается. «Красиво», — шепчет панголин. Стук внизу теперь слышен совсем близко.",
+		"text_en": "The river flows into a grotto, and thousands of little lights glow overhead. They're glowworms on the ceiling, but it looks like the night sky.\n\nOn a rock lies a pangolin, curled into a tight ball. \"I always hide like this when I'm scared,\" comes a voice from inside. \"And I'm always scared.\"\n\nCapy sits down nearby and says nothing. The friends sit down too. For a long, long time everyone looks at the underground stars. Little by little the ball uncurls. \"It's pretty,\" the pangolin whispers. The knocking below sounds very close now."},
+	{"at": 1.0e49, "tint": Color(1.0, 0.94, 0.8),
+		"place_ru": "Корни мира", "place_en": "The Roots of the World",
+		"text_ru": "Здесь проходят корни самого старого дерева на свете. В них прорыты норки с круглыми окошками, а в самой большой норке барсук держит чайную.\n\nЗа чаем барсук рассказывает легенду. Под корнями спит Хранитель Тепла. Это он греет снизу все источники на свете, и вода у Капи тоже приходит отсюда. «Неделю назад он начал стучать, — говорит барсук. — Никто не решается к нему спуститься. Вдруг он сердится?»\n\nКапи допивает чай. «Сердитые так не стучат», — говорит она и встаёт.",
+		"text_en": "The roots of the oldest tree in the world pass through here. Burrows with round windows are dug into them, and in the biggest burrow a badger runs a tea house.\n\nOver tea, the badger tells a legend. Under the roots sleeps the Keeper of Warmth. He warms every spring in the world from below, and Capy's water comes from here too. \"A week ago he started knocking,\" says the badger. \"Nobody dares go down to him. What if he's angry?\"\n\nCapy finishes the tea. \"Angry folks don't knock like that,\" Capy says, and stands up."},
+	{"at": 1.4e50, "tint": Color(1.0, 0.9, 0.72),
+		"place_ru": "Подземное солнце", "place_en": "The Underground Sun",
+		"text_ru": "Под корнями открывается огромная пещера, а посреди неё висит тёплый янтарный камень. Он светит, как маленькое солнце, и всё вокруг становится золотым.\n\nНа ступенях вниз сидит броненосец, сторож лестницы. «Это его ночник, — объясняет он. — Хранитель боится темноты. Вы только не пугайтесь, когда его увидите. Он совсем не страшный».\n\n«А какой?» — спрашивает Капи.\n\nБроненосец думает. «Маленький. Очень маленький. И очень одинокий».",
+		"text_en": "Under the roots a huge cavern opens up, and in the middle of it hangs a warm amber stone. It shines like a little sun, and everything around turns golden.\n\nOn the steps leading down sits an armadillo, the keeper of the stairs. \"That's his night-light,\" he explains. \"The Keeper is afraid of the dark. Don't be startled when you see him. He's not scary at all.\"\n\n\"Then what is he like?\" asks Capy.\n\nThe armadillo thinks. \"Small. Very small. And very lonely.\""},
+	{"at": 2.0e51, "tint": Color(1.0, 0.88, 0.8),
+		"place_ru": "Тот, кто стучал", "place_en": "The One Who Knocked",
+		"text_ru": "В самом сердце источника, в круглой пещере, где рождается тёплая вода, на гнезде из тёплых угольков сидит дракончик. Он размером с чайник и стучит хвостиком по камню. Тук. Тук-тук.\n\n«Я слышал вас много лет, — шепчет он. — Сквозь воду. Как вы смеётесь, как поёте, как зовёте новых друзей. Я тоже хотел. Но я грею воду и боялся отойти. А потом подумал: вдруг можно просто постучать?»\n\n«Не нужно стучать, — говорит Капи. — Заходи».\n\nТеперь дракончик спит прямо под дном источника, и вода в нём горячее, чем когда-либо. А по вечерам он поднимается наверх и сидит со всеми.\n\nКонец пятой книги. А ночью с неба кто-то помахал Капи звездой... Но это будет потом.",
+		"text_en": "In the very heart of the spring, in a round cavern where the warm water is born, a little dragon sits on a nest of warm embers. He's the size of a teapot, and he's tapping his tail on the stone. Knock. Knock-knock.\n\n\"I've heard you for years,\" he whispers. \"Through the water. You laughing, singing, calling new friends. I wanted to join in. But I keep the water warm, and I was afraid to leave. Then I thought: maybe I could just knock?\"\n\n\"You don't need to knock,\" says Capy. \"Come on in.\"\n\nNow the little dragon sleeps right under the bottom of the spring, and the water is hotter than ever. And in the evenings he comes up to sit with everyone.\n\nEnd of book five. And that night, someone up in the sky waved to Capy with a star... But that comes later."},
 ]
 
 # ---------- Реплики дружбы ----------
@@ -303,6 +336,46 @@ const FRIEND_LINES: Dictionary = {
 		{"at": 25, "ru": "Я пою песню, которую слышно на другом конце моря. Сейчас там все улыбаются.", "en": "I sing a song you can hear across the whole sea. Everyone over there is smiling right now."},
 		{"at": 50, "ru": "Если соскучитесь по острову — садитесь мне на спину. Довезу за ночь.", "en": "If you ever miss the island, hop on my back. I'll get you there overnight."},
 	],
+	"mole": [
+		{"at": 10, "ru": "Я плохо вижу, зато отлично слышу. Например, как вы улыбаетесь.", "en": "I can't see well, but I hear just fine. For example, I can hear you smiling."},
+		{"at": 25, "ru": "Я выкопал для всех ступеньки к источнику. Сто сорок две штуки. Не благодарите.", "en": "I dug steps down to the spring for everyone. A hundred and forty-two of them. No need to thank me."},
+		{"at": 50, "ru": "Раньше я рыл ходы, чтобы спрятаться. Теперь рою, чтобы ходить в гости.", "en": "I used to dig tunnels to hide. Now I dig them to visit friends."},
+	],
+	"bat": [
+		{"at": 10, "ru": "Я сплю вниз головой. Так сны не вытекают из ушей.", "en": "I sleep upside down. That way the dreams don't fall out of my ears."},
+		{"at": 25, "ru": "Днём я сплю, ночью сторожу ваши сны. Работа мечты.", "en": "I sleep all day and guard your dreams all night. Dream job."},
+		{"at": 50, "ru": "Кристаллы поют, когда мы смеёмся. Теперь они поют каждый вечер.", "en": "The crystals sing when we laugh. Now they sing every evening."},
+	],
+	"hedgehog": [
+		{"at": 10, "ru": "Я больше не заблуждаюсь. Все дороги ведут к источнику.", "en": "I don't get lost anymore. All roads lead to the spring."},
+		{"at": 25, "ru": "Иголки — это не чтобы колоться. Это чтобы носить на спине яблоки для всех.", "en": "Spines aren't for pricking. They're for carrying apples for everyone."},
+		{"at": 50, "ru": "Обниматься с ёжиком можно. Просто осторожно и с любовью.", "en": "You can hug a hedgehog. Just gently and with love."},
+	],
+	"platypus": [
+		{"at": 10, "ru": "Я откладываю яйца и пью молоко. Не спрашивайте. Я сам не понимаю.", "en": "I lay eggs and drink milk. Don't ask. I don't get it either."},
+		{"at": 25, "ru": "Сегодня перевёз через реку сорок друзей и одну задумчивую улитку.", "en": "Ferried forty friends across the river today. And one thoughtful snail."},
+		{"at": 50, "ru": "Кто я? Я утконос, который нашёл своих. Вот кто.", "en": "What am I? I'm a platypus who found his people. That's what."},
+	],
+	"pangolin": [
+		{"at": 10, "ru": "Я свернулся в шарик всего два раза за день. Это рекорд!", "en": "I only curled into a ball twice today. That's a record!"},
+		{"at": 25, "ru": "Мои чешуйки как черепица. Под дождём под мной можно прятаться.", "en": "My scales are like roof tiles. You can hide under me when it rains."},
+		{"at": 50, "ru": "Страшно мне теперь только иногда. И то не одному.", "en": "I'm only scared sometimes now. And never alone."},
+	],
+	"badger": [
+		{"at": 10, "ru": "Чай из корней мира. Заваривать сто лет, пить не спеша.", "en": "Tea from the roots of the world. Brew for a hundred years, sip slowly."},
+		{"at": 25, "ru": "Моя чайная открыта всегда. Даже когда я сплю. Особенно когда я сплю.", "en": "My tea house is always open. Even when I'm asleep. Especially when I'm asleep."},
+		{"at": 50, "ru": "Я думал, барсуки любят одиночество. Оказалось, барсуки любят пирожки. И вас.", "en": "I thought badgers liked being alone. Turns out badgers like pies. And you."},
+	],
+	"armadillo": [
+		{"at": 10, "ru": "Я сторожил лестницу триста лет. По ней наконец кто-то спустился!", "en": "I guarded those stairs for three hundred years. Someone finally came down them!"},
+		{"at": 25, "ru": "Панцирь у меня крепкий, а сердце мягкое. Как у краба, мы проверяли.", "en": "My shell is tough and my heart is soft. Same as Crab's, we checked."},
+		{"at": 50, "ru": "Подземное солнце теперь светит всем. А я свечу всем улыбкой.", "en": "The underground sun shines for everyone now. And I shine for everyone with a smile."},
+	],
+	"dragon": [
+		{"at": 10, "ru": "Тук-тук. Это я просто так. Привычка.", "en": "Knock-knock. That's just me. Old habit."},
+		{"at": 25, "ru": "Я грею воду снизу, а вы греете меня сверху. Честный обмен.", "en": "I warm the water from below, and you warm me from above. A fair trade."},
+		{"at": 50, "ru": "Много лет я слушал ваш смех сквозь воду. Вблизи он ещё лучше.", "en": "For years I listened to your laughter through the water. Up close it's even better."},
+	],
 }
 
 
@@ -452,6 +525,14 @@ const CAPY_THOUGHTS_FRIENDS: Array = [
 	{"f": "quokka", "ru": "Квокка улыбается. По-настоящему. Я проверила.", "en": "Quokka is smiling. For real. I checked."},
 	{"f": "axolotl", "ru": "Аксолотль светится, и ночью мне не нужен фонарик.", "en": "Axolotl glows, so I don't need a lantern at night."},
 	{"f": "whale", "ru": "Китёнок не помещается в источник. Он плавает рядом и пускает фонтанчики.", "en": "Baby Whale doesn't fit in the spring. He floats nearby and makes little fountains."},
+	{"f": "mole", "ru": "Крот прокопал ход к мандариновому дереву. Теперь мандарины приходят сами.", "en": "Mole dug a tunnel to the mandarin tree. Now the mandarins come to us."},
+	{"f": "bat", "ru": "Летучая мышка спит вниз головой на ветке над водой. Я слежу, чтобы не плюхнулась.", "en": "Bat is sleeping upside down on a branch over the water. I'm keeping an eye out for splashes."},
+	{"f": "hedgehog", "ru": "Ёжик принёс в корзинке яблоки на всех. Иголки — очень удобный поднос.", "en": "Hedgehog brought apples for everyone. Spines make a very handy tray."},
+	{"f": "platypus", "ru": "Утконос катает цыплят на спине по кругу. Очередь на два дня вперёд.", "en": "Platypus gives the chicks rides around the spring. The line is two days long."},
+	{"f": "pangolin", "ru": "Панголин развернулся и лежит пузом кверху. Это значит «мне хорошо».", "en": "Pangolin has uncurled and is lying belly-up. That means \"I'm happy\"."},
+	{"f": "badger", "ru": "Барсук открыл у источника чайную. Плата — одна хорошая новость.", "en": "Badger opened a tea stand by the spring. The price is one piece of good news."},
+	{"f": "armadillo", "ru": "Броненосец греет панцирь на солнце. Он раньше никогда не видел настоящего солнца.", "en": "Armadillo is warming his shell in the sun. He'd never seen a real sun before."},
+	{"f": "dragon", "ru": "Дракончик дышит на воду, и она снова горячая. Удобно.", "en": "Little Dragon breathes on the water and it's hot again. Handy."},
 ]
 
 # Бонус: мысли, которые появляются только во второй книге ("ch" — минимальный индекс главы).
@@ -481,6 +562,14 @@ const CAPY_THOUGHTS_BOOK2: Array = [
 	{"ch": 29, "ru": "Чай с вулканических склонов. Пахнет теплом и немного дымом.", "en": "Tea from the volcano slopes. Smells like warmth and a little smoke."},
 	{"ch": 30, "ru": "Вулкану просто нужно было, чтобы кто-то посидел рядом. Как всем.", "en": "The Volcano just needed someone to sit with him. Like everyone does."},
 	{"ch": 31, "ru": "Маяк мигнул. Вулкан мигнул в ответ. Спокойной ночи, остров.", "en": "The lighthouse blinked. The Volcano blinked back. Good night, island."},
+	{"ch": 32, "ru": "Тук-тук. Кто там? Пойду узнаю. Но сначала допью чай.", "en": "Knock-knock. Who's there? I'll go and see. After my tea."},
+	{"ch": 33, "ru": "Кристаллы звенят, когда я зеваю. Получается колыбельная.", "en": "The crystals chime when I yawn. It turns into a lullaby."},
+	{"ch": 34, "ru": "Грибы светятся, споры усыпляют. Идеальное место. Я бы осталась.", "en": "Glowing mushrooms, sleepy spores. Perfect place. I could stay."},
+	{"ch": 35, "ru": "Утконос гребёт, а я отдыхаю. Справедливо: я же пассажир.", "en": "Platypus rows, and I rest. Fair enough: I'm the passenger."},
+	{"ch": 36, "ru": "Под землёй тоже есть звёзды. Просто они пушистые и светятся.", "en": "There are stars underground too. They're just fuzzy and glowy."},
+	{"ch": 37, "ru": "Барсук подливает чай быстрее, чем я успеваю его пить. Это вызов.", "en": "Badger refills my tea faster than I can drink it. Challenge accepted."},
+	{"ch": 38, "ru": "У Хранителя есть ночник. У меня тоже был. Его звали Луна.", "en": "The Keeper has a night-light. So did I. It was called the Moon."},
+	{"ch": 39, "ru": "Дракончик стучит хвостом во сне. Теперь это просто значит «спокойной ночи».", "en": "Little Dragon taps his tail in his sleep. Now it just means \"good night\"."},
 ]
 
 

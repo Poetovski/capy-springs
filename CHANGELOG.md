@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.5 — "Beneath the Spring"
+
+### Story
+- **Book Five, "Beneath the Spring":** 8 new chapters, 40 in total. Someone is knocking from under the bottom of the spring. Capy takes the lighthouse lantern and goes down through the Crystal Caves, the Mushroom Forest, the Underground River, the Glowworm Grotto and the Roots of the World to find out who it is.
+- **8 new friends:** mole, bat, hedgehog, platypus, pangolin, badger, armadillo and a little dragon. Each has a greeting, three friendship lines and a thought of Capy's about them.
+- New Capy thoughts for every Book Five chapter; painted scenery for all 8 new places.
+
+### New
+- **Wheel of Luck.** A free spin every hour, and up to three spins stack up while you are away. Prizes: a pouch of zen (10 or 30 minutes of income), a minute of Mandarin Frenzy, Lightning Paws, **Double Zen** for 15 minutes or an hour (x2 to everything), +2% mandarins and a rare jackpot (2 hours of income plus Frenzy). The wheel button sits in the corner of the scene and shows how many spins you have or the time to the next one.
+- 10 new awards: chapters 36 and 40, all 40 animals, 1Qad and 1Qid zen, 2,000,000 taps, 200 Great Naps, and 1, 25 and 100 wheel spins.
+- 7 new "all friends" upgrades and a new tap upgrade, "Touch of the Deep".
+- Statistics show wheel spins.
+- New number names up to Vg (1e63).
+
+### Balance
+- Book Five is about twice as long as Book Four for an active player.
+
+### Under the hood
+- New test suite for 1.5 (Book Five data and pictures, wheel timer and stacking, clock changes, every prize, Double Zen, odds, save and load, old saves, the wheel window and button). All 8 suites pass (421 checks).
+
 ## 1.4 — Friends' feedback
 
 ### New

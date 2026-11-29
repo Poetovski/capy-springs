@@ -29,6 +29,9 @@ const CHILL_SLOTS: Array = [
 	# Книга четвёртая
 	[-0.40, -0.18, true], [0.40, -0.18, true], [0.0, 0.24, false], [-0.62, -0.40, false],
 	[0.62, -0.40, false], [-0.30, -0.64, true], [0.30, -0.64, true], [-0.82, -0.26, false],
+	# Книга пятая
+	[0.82, -0.26, false], [-0.21, -0.30, true], [0.21, -0.30, true], [-0.42, 0.02, false],
+	[0.42, 0.02, false], [-0.12, -0.66, true], [0.12, -0.66, true], [0.0, -0.46, true],
 ]
 
 var tex_capy: Texture2D
@@ -280,6 +283,9 @@ func _process(delta: float) -> void:
 func refresh() -> void:
 	capy_mandarin.visible = Game.mandarins > 0
 	var b: String = ""
+	if Game.boost_time > 0.0:
+		var s: int = int(ceil(Game.boost_time))
+		b += Game.txt("buff_boost") % ("%d:%02d" % [s / 60, s % 60]) + "   "
 	if Game.frenzy_time > 0.0:
 		b += Game.txt("buff_frenzy") % int(ceil(Game.frenzy_time)) + "   "
 	if Game.tap_frenzy_time > 0.0:

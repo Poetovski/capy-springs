@@ -4,7 +4,7 @@ extends "res://scripts/ui/tabs/tab_base.gd"
 const Backdrop = preload("res://scripts/ui/backdrop.gd")
 
 ## Первая глава каждой книги и ключ её заголовка.
-const BOOKS: Array = [[0, "book1_title"], [D.BOOK2_FIRST_CHAPTER, "book2_title"], [D.BOOK3_FIRST_CHAPTER, "book3_title"], [D.BOOK4_FIRST_CHAPTER, "book4_title"]]
+const BOOKS: Array = [[0, "book1_title"], [D.BOOK2_FIRST_CHAPTER, "book2_title"], [D.BOOK3_FIRST_CHAPTER, "book3_title"], [D.BOOK4_FIRST_CHAPTER, "book4_title"], [D.BOOK5_FIRST_CHAPTER, "book5_title"]]
 
 
 func build() -> void:

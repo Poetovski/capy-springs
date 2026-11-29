@@ -125,6 +125,39 @@ const HELPERS: Array = [
 		"ru": "Китёнок", "en": "Baby Whale",
 		"line_ru": "Я не влезаю в источник. Можно я просто полежу рядом и подышу паром?",
 		"line_en": "I don't fit in the spring. Can I just float nearby and breathe the steam?"},
+	# --- Книга пятая «Под источником» ---
+	{"icon": "mole", "cost": 2.5e37, "zps": 8.7e23, "chapter_req": 32,
+		"ru": "Крот", "en": "Mole",
+		"line_ru": "Я вырыл к вам ход за одну ночь. Обычно я так не спешу, но тут же тепло!",
+		"line_en": "I dug my way to you in one night. I don't usually hurry, but it's warm here!"},
+	{"icon": "bat", "cost": 3.8e38, "zps": 5.1e24, "chapter_req": 33,
+		"ru": "Летучая мышка", "en": "Bat",
+		"line_ru": "Можно я повисю тут, над паром? Вниз головой очень уютно.",
+		"line_en": "Can I hang here, over the steam? It's very cozy upside down."},
+	{"icon": "hedgehog", "cost": 5.7e39, "zps": 3.0e25, "chapter_req": 34,
+		"ru": "Ёжик", "en": "Hedgehog",
+		"line_ru": "Я принёс грибов. Светящихся. Есть нельзя, зато ночью видно.",
+		"line_en": "I brought mushrooms. Glowing ones. Not for eating, but great for seeing at night."},
+	{"icon": "platypus", "cost": 8.6e40, "zps": 1.78e26, "chapter_req": 35,
+		"ru": "Утконос", "en": "Platypus",
+		"line_ru": "Лодку я оставил у причала. Сегодня я не перевозчик, сегодня я гость.",
+		"line_en": "I left the boat at the dock. Today I'm not the ferryman, I'm a guest."},
+	{"icon": "pangolin", "cost": 1.3e42, "zps": 1.05e27, "chapter_req": 36,
+		"ru": "Панголин", "en": "Pangolin",
+		"line_ru": "Я почти не свернулся в шарик, пока шёл сюда. Почти.",
+		"line_en": "I barely curled into a ball at all on the way here. Barely."},
+	{"icon": "badger", "cost": 1.95e43, "zps": 6.2e27, "chapter_req": 37,
+		"ru": "Барсук", "en": "Badger",
+		"line_ru": "Чайную я закрыл на обед. Обед будет долгим и в горячей воде.",
+		"line_en": "I closed the tea house for lunch. A long lunch. In hot water."},
+	{"icon": "armadillo", "cost": 2.9e44, "zps": 3.65e28, "chapter_req": 38,
+		"ru": "Броненосец", "en": "Armadillo",
+		"line_ru": "Лестницу теперь сторожит камень. Он справится, а я хочу погреться.",
+		"line_en": "A rock is guarding the stairs now. It'll manage, and I want to warm up."},
+	{"icon": "dragon", "cost": 4.4e45, "zps": 2.15e29, "chapter_req": 39,
+		"ru": "Дракончик", "en": "Little Dragon",
+		"line_ru": "Тук-тук! Ой, мне же больше не надо стучать. Привет!",
+		"line_en": "Knock-knock! Oh wait, I don't have to knock anymore. Hi!"},
 ]
 
 ## Сюжетные тексты лежат в data/story.gd; здесь — короткие имена, чтобы код писал D.CHAPTERS.
@@ -141,6 +174,23 @@ const EVENTS: Array = Story.EVENTS
 const BOOK2_FIRST_CHAPTER: int = 8
 const BOOK3_FIRST_CHAPTER: int = 16
 const BOOK4_FIRST_CHAPTER: int = 24
+const BOOK5_FIRST_CHAPTER: int = 32
+
+## Колесо удачи: один бесплатный прокрут в час, копится до WHEEL_MAX.
+const WHEEL_CHAPTER: int = 1
+const WHEEL_PERIOD: float = 3600.0
+const WHEEL_MAX: int = 3
+## Сектора колеса (по часовой стрелке от верха). w — вес (шанс), color — цвет сектора.
+const WHEEL: Array = [
+	{"id": "zen", "w": 26, "ru": "+10 мин", "en": "+10 min", "color": Color("ffd98a")},
+	{"id": "frenzy", "w": 16, "ru": "Вихрь x7", "en": "Frenzy x7", "color": Color("ffb27a")},
+	{"id": "boost15", "w": 16, "ru": "x2 · 15м", "en": "x2 · 15m", "color": Color("b9e48f")},
+	{"id": "tap", "w": 10, "ru": "Лапки x77", "en": "Paws x77", "color": Color("9fd8f2")},
+	{"id": "zen_big", "w": 14, "ru": "+30 мин", "en": "+30 min", "color": Color("ffd98a")},
+	{"id": "mandarins", "w": 8, "ru": "Мандарины", "en": "Mandarins", "color": Color("ffa24d")},
+	{"id": "boost60", "w": 6, "ru": "x2 · 1 час", "en": "x2 · 1 hr", "color": Color("8fd6a5")},
+	{"id": "jackpot", "w": 4, "ru": "ДЖЕКПОТ", "en": "JACKPOT", "color": Color("ff8fa8")},
+]
 
 ## Лимит друзей одного вида: источник не резиновый. С каждой главой места
 ## становится больше, так что сначала нельзя бесконечно копить цыплят,
@@ -195,6 +245,13 @@ const ALL_UPGRADES: Array = [
 	[1.0e37, "Огонь Вулкана", "Volcano Glow"],
 	[1.0e38, "Маячный огонёк", "Beacon Light"],
 	[1.0e39, "Дружба через море", "Friendship Across the Sea"],
+	[1.0e40, "Тёплые норки", "Cozy Burrows"],
+	[1.0e41, "Поющие кристаллы", "Singing Crystals"],
+	[1.0e42, "Грибной свет", "Mushroom Glow"],
+	[1.0e43, "Лодочка утконоса", "Platypus Ferry"],
+	[1.0e44, "Подземные звёзды", "Underground Stars"],
+	[1.0e45, "Чай из корней", "Root Tea"],
+	[1.0e46, "Сердце источника", "Heart of the Spring"],
 ]
 
 ## Каждое полученное достижение навсегда даёт +2% ко всему дзену.
@@ -251,6 +308,17 @@ const ACHIEVEMENTS: Array = [
 	{"id": "nap_100", "stat": "naps", "goal": 100, "ru": "Сто снов", "en": "A Hundred Dreams", "d_ru": "Уснуть Великим Сном 100 раз", "d_en": "Take 100 Great Naps"},
 	{"id": "fr_5000", "stat": "friends", "goal": 5000, "ru": "Целый остров", "en": "A Whole Island", "d_ru": "Позвать 5 000 друзей", "d_en": "Invite 5,000 friends"},
 	{"id": "tap_1m", "stat": "taps", "goal": 1000000, "ru": "Миллион касаний", "en": "A Million Taps", "d_ru": "Нажать на Капи 1 000 000 раз", "d_en": "Tap Capy 1,000,000 times"},
+	# --- Книга пятая и колесо удачи ---
+	{"id": "ch_36", "stat": "chapter", "goal": 36, "ru": "Подземная река", "en": "The River Below", "d_ru": "Дойти до главы 36", "d_en": "Reach chapter 36"},
+	{"id": "ch_40", "stat": "chapter", "goal": 40, "ru": "Тот, кто стучал", "en": "The One Who Knocked", "d_ru": "Дойти до главы 40", "d_en": "Reach chapter 40"},
+	{"id": "kind_40", "stat": "kinds", "goal": 40, "ru": "И над землёй, и под землёй", "en": "Above and Below", "d_ru": "Познакомиться со всеми 40 зверями", "d_en": "Meet all 40 animals"},
+	{"id": "zen_1e45", "stat": "total", "goal": 1.0e45, "ru": "Хрустальный звон", "en": "Crystal Chime", "d_ru": "Накопить всего 1Qad дзена", "d_en": "Gather 1Qad zen in total"},
+	{"id": "zen_1e48", "stat": "total", "goal": 1.0e48, "ru": "Подземное солнце", "en": "Underground Sun", "d_ru": "Накопить всего 1Qid дзена", "d_en": "Gather 1Qid zen in total"},
+	{"id": "tap_2m", "stat": "taps", "goal": 2000000, "ru": "Два миллиона касаний", "en": "Two Million Taps", "d_ru": "Нажать на Капи 2 000 000 раз", "d_en": "Tap Capy 2,000,000 times"},
+	{"id": "nap_200", "stat": "naps", "goal": 200, "ru": "Двести снов", "en": "Two Hundred Dreams", "d_ru": "Уснуть Великим Сном 200 раз", "d_en": "Take 200 Great Naps"},
+	{"id": "spin_1", "stat": "spins", "goal": 1, "ru": "Первый оборот", "en": "First Spin", "d_ru": "Покрутить колесо удачи", "d_en": "Spin the Wheel of Luck"},
+	{"id": "spin_25", "stat": "spins", "goal": 25, "ru": "Любимчик удачи", "en": "Lucky Charm", "d_ru": "Покрутить колесо 25 раз", "d_en": "Spin the wheel 25 times"},
+	{"id": "spin_100", "stat": "spins", "goal": 100, "ru": "Хозяин колеса", "en": "Master of the Wheel", "d_ru": "Покрутить колесо 100 раз", "d_en": "Spin the wheel 100 times"},
 ]
 
 const STRINGS: Dictionary = {
@@ -308,7 +376,27 @@ const STRINGS: Dictionary = {
 	"close": {"ru": "Закрыть", "en": "Close"},
 	"chapter_progress": {"ru": "До главы %d: %d%%", "en": "To chapter %d: %d%%"},
 	# --- Книга вторая ---
-	"story_end": {"ru": "Все четыре книги прочитаны! Пятая уже пишется, а дзен можно копить бесконечно.", "en": "You've read all four books! Book five is on its way, and zen is endless."},
+	"story_end": {"ru": "Все пять книг прочитаны! Шестая уже пишется, а дзен можно копить бесконечно.", "en": "You've read all five books! Book six is on its way, and zen is endless."},
+	"book5_title": {"ru": "Книга пятая · Под источником", "en": "Book Five · Beneath the Spring"},
+	"locked_hint_book5": {"ru": "Кто-то тихо стучит из-под земли...", "en": "Someone is knocking softly from underground..."},
+	# --- Колесо удачи ---
+	"wheel_title": {"ru": "Колесо удачи", "en": "Wheel of Luck"},
+	"wheel_spin": {"ru": "Крутить!", "en": "Spin!"},
+	"wheel_charges": {"ru": "Бесплатных прокрутов: %d из %d", "en": "Free spins: %d of %d"},
+	"wheel_next": {"ru": "Следующий прокрут через %s", "en": "Next spin in %s"},
+	"wheel_full": {"ru": "Копилка полная, крути!", "en": "Spins are full, go spin!"},
+	"wheel_hint": {"ru": "Каждый час — новый прокрут. Копится до трёх, так что можно заходить реже.", "en": "A new spin every hour. They stack up to three, so you can drop by less often."},
+	"wheel_locked": {"ru": "Колесо откроется во второй главе", "en": "The wheel opens in chapter 2"},
+	"wheel_new": {"ru": "Колесо удачи готово! Бесплатный прокрут раз в час.", "en": "The Wheel of Luck is ready! A free spin every hour."},
+	"w_zen": {"ru": "Мешочек дзена! +%s", "en": "A pouch of zen! +%s"},
+	"w_zen_big": {"ru": "Мешок дзена! +%s", "en": "A big sack of zen! +%s"},
+	"w_frenzy": {"ru": "Мандариновый вихрь на минуту! Дзен x7", "en": "A minute of Mandarin Frenzy! Zen x7"},
+	"w_tap": {"ru": "Лапки-молнии! Нажатия x77 на 20 с", "en": "Lightning paws! Taps x77 for 20s"},
+	"w_boost": {"ru": "Двойной дзен на %d мин!", "en": "Double zen for %d min!"},
+	"w_mandarins": {"ru": "Мандарины! +%d навсегда", "en": "Mandarins! +%d forever"},
+	"w_jackpot": {"ru": "ДЖЕКПОТ! +%s и вихрь x7", "en": "JACKPOT! +%s and Frenzy x7"},
+	"buff_boost": {"ru": "Дзен x2: %s", "en": "Zen x2: %s"},
+	"stats_spins": {"ru": "Прокрутов колеса: %d", "en": "Wheel spins: %d"},
 	"book3_title": {"ru": "Книга третья · Лето и Осень", "en": "Book Three · Summer and Autumn"},
 	"locked_hint_book3": {"ru": "Кто-то прячется от солнца в тени...", "en": "Someone is hiding from the sun in the shade..."},
 	"book4_title": {"ru": "Книга четвёртая · Остров за морем", "en": "Book Four · The Island Beyond the Sea"},
@@ -394,7 +482,7 @@ static func build_upgrades() -> Array:
 	var tz: Array = [[50000.0, 0.01, "Дзен-касание", "Zen Touch"], [5000000.0, 0.02, "Глубокое касание", "Deep Touch"],
 		[500000000.0, 0.04, "Касание мудреца", "Sage Touch"], [50000000000.0, 0.08, "Касание вечности", "Eternal Touch"],
 		[5.0e14, 0.1, "Касание весны", "Spring Touch"], [5.0e18, 0.15, "Касание звёзд", "Starlight Touch"],
-		[5.0e27, 0.1, "Касание моря", "Sea Touch"], [5.0e34, 0.1, "Касание вулкана", "Volcano Touch"]]
+		[5.0e27, 0.1, "Касание моря", "Sea Touch"], [5.0e34, 0.1, "Касание вулкана", "Volcano Touch"], [5.0e41, 0.1, "Касание глубин", "Touch of the Deep"]]
 	for k in tz.size():
 		list.append({"id": "tz_%d" % k, "type": "tapzps", "cost": tz[k][0], "value": tz[k][1], "ru": tz[k][2], "en": tz[k][3], "icon": "paw"})
 	# Мандарины
@@ -407,7 +495,7 @@ static func build_upgrades() -> Array:
 	return list
 
 
-const SUFFIXES: Array = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc", "Ud", "Dd", "Td", "Qad"]
+const SUFFIXES: Array = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc", "Ud", "Dd", "Td", "Qad", "Qid", "Sxd", "Spd", "Ocd", "Nod", "Vg"]
 
 
 ## Форматирование чисел. Округление всегда ВНИЗ: на экране не может быть

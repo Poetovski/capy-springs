@@ -21,6 +21,7 @@ func show_stats() -> void:
 	vb.add_child(K.label(Game.txt("stats_title"), 30, K.C_BROWN, true))
 	var general: String = Game.txt("stats") % [D.fmt(Game.all_total), Game.taps, Game.naps]
 	general += "\n" + Game.txt("stats_more") % [Game.golden_caught, Game.upgrades_bought, Game.ach_claimed.size(), D.ACHIEVEMENTS.size()]
+	general += "\n" + Game.txt("stats_spins") % Game.spins
 	vb.add_child(K.label(general, 18, K.C_BROWN_SOFT, true, true))
 	vb.add_child(K.label(Game.txt("stats_friends"), 21, K.C_BROWN, true, true))
 
